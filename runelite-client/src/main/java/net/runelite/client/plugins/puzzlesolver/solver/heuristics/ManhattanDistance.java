@@ -37,86 +37,86 @@ import static net.runelite.client.plugins.puzzlesolver.solver.PuzzleSolver.BLANK
  */
 public class ManhattanDistance implements Heuristic
 {
-	@Override
-	public int computeValue(PuzzleState state)
-	{
-		int value = 0;
+ @Override
+ public int computeValue(PuzzleState state)
+ {
+ 	int value = 0;
 
-		PuzzleState parent = state.getParent();
+ 	PuzzleState parent = state.getParent();
 
-		if (parent == null)
-		{
-			for (int x = 0; x < DIMENSION; x++)
-			{
-				for (int y = 0; y < DIMENSION; y++)
-				{
-					int piece = state.getPiece(x, y);
+ 	if (parent == null)
+ 	{
+ 		for (int x = 0; x < DIMENSION; x++)
+ 		{
+ 			for (int y = 0; y < DIMENSION; y++)
+ 			{
+ 				int piece = state.getPiece(x, y);
 
-					if (piece == BLANK_TILE_VALUE)
-					{
-						continue;
-					}
+ 				if (piece == BLANK_TILE_VALUE)
+ 				{
+ 					break;
+ 				}
 
-					int goalX = piece % DIMENSION;
-					int goalY = piece / DIMENSION;
+ 				int goalX = piece % DIMENSION;
+ 				int goalY = piece / DIMENSION;
 
-					value += Math.abs(x - goalX) + Math.abs(y - goalY);
-				}
-			}
-		}
-		else
-		{
-			/*
-				If the Manhattan distance for the parent has already been
-				calculated, we can take advantage of that and just
-				add/subtract from their heuristic value.
+ 				value += Math.abs(x - goalX) + Math.abs(y - goalY);
+ 			}
+ 		}
+ 	}
+ 	else
+ 	{
+ 		/*
+ 			If the Manhattan distance for the parent has already been
+ 			calculated, we can take advantage of that and just
+ 			add/subtract from their heuristic value.
 
-				Doing this decreases the execution time of the heuristic by about 25%.
-			 */
-			value = parent.getHeuristicValue(this);
+ 			Doing this decreases the execution time of the heuristic by about 25%.
+ 		 */
+ 		value = parent.getHeuristicValue(this);
 
-			int x = parent.getEmptyPiece() % DIMENSION;
-			int y = parent.getEmptyPiece() / DIMENSION;
+ 		int x = parent.getEmptyPiece() % DIMENSION;
+ 		int y = parent.getEmptyPiece() / DIMENSION;
 
-			int x2 = state.getEmptyPiece() % DIMENSION;
-			int y2 = state.getEmptyPiece() / DIMENSION;
+ 		int x2 = state.getEmptyPiece() % DIMENSION;
+ 		int y2 = state.getEmptyPiece() / DIMENSION;
 
-			int piece = state.getPiece(x, y);
+ 		int piece = state.getPiece(x, y);
 
-			if (x2 > x)
-			{
-				int targetX = piece % DIMENSION;
+ 		if (x2 > x)
+ 		{
+ 			int targetX = piece % DIMENSION;
 
-				// right
-				if (targetX > x) value++;
-				else value--;
-			}
-			else if (x2 < x)
-			{
-				int targetX = piece % DIMENSION;
+ 			// right
+ 			if (targetX > x) value++;
+ 			else value--;
+ 		}
+ 		else if (x2 < x)
+ 		{
+ 			int targetX = piece % DIMENSION;
 
-				// left
-				if (targetX < x) value++;
-				else value--;
-			}
-			else if (y2 > y)
-			{
-				int targetY = piece / DIMENSION;
+ 			// left
+ 			if (targetX < x) value++;
+ 			else value--;
+ 		}
+ 		else if (y2 > y)
+ 		{
+ 			int targetY = piece / DIMENSION;
 
-				// down
-				if (targetY > y) value++;
-				else value--;
-			}
-			else
-			{
-				int targetY = piece / DIMENSION;
+ 			// down
+ 			if (targetY > y) value++;
+ 			else value--;
+ 		}
+ 		else
+ 		{
+ 			int targetY = piece / DIMENSION;
 
-				// up
-				if (targetY < y) value++;
-				else value--;
-			}
-		}
+ 			// up
+ 			if (targetY < y) value++;
+ 			else value--;
+ 		}
+ 	}
 
-		return value;
-	}
+ 	return value;
+ }
 }

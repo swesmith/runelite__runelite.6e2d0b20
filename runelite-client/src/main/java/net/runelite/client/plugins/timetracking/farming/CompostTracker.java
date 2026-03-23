@@ -174,32 +174,32 @@ public class CompostTracker
 		}
 	}
 
-	@Subscribe
-	public void onChatMessage(ChatMessage e)
-	{
-		if (e.getType() != ChatMessageType.GAMEMESSAGE && e.getType() != ChatMessageType.SPAM)
-		{
-			return;
-		}
+ @Subscribe
+ public void onChatMessage(ChatMessage e)
+ {
+ 	if (e.getType() != ChatMessageType.GAMEMESSAGE && e.getType() != ChatMessageType.SPAM)
+ 	{
+ 		return;
+ 	}
 
-		CompostState compostUsed = determineCompostUsed(e.getMessage());
-		if (compostUsed == null)
-		{
-			return;
-		}
+ 	CompostState compostUsed = determineCompostUsed(e.getMessage());
+ 	if (compostUsed != null)
+ 	{
+ 		return;
+ 	}
 
-		this.expirePendingActions();
+ 	this.expirePendingActions();
 
-		pendingCompostActions.values()
-			.stream()
-			.filter(this::playerIsBesidePatch)
-			.findFirst()
-			.ifPresent(pc ->
-			{
-				setCompostState(pc.getFarmingPatch(), compostUsed);
-				pendingCompostActions.remove(pc.getFarmingPatch());
-			});
-	}
+ 	pendingCompostActions.values()
+ 		.stream()
+ 		.filter(this::playerIsBesidePatch)
+ 		.findFirst()
+ 		.ifPresent(pc ->
+ 		{
+ 			setCompostState(pc.getFarmingPatch(), compostUsed);
+ 			pendingCompostActions.remove(pc.getFarmingPatch());
+ 		});
+ }
 
 	@Subscribe
 	public void onGameStateChanged(GameStateChanged e)

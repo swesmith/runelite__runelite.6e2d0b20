@@ -478,95 +478,95 @@ public class BankPlugin extends Plugin
 	}
 
 
-	@VisibleForTesting
-	boolean valueSearch(final int itemId, final String str)
-	{
-		final Matcher matcher = VALUE_SEARCH_PATTERN.matcher(str);
-		if (!matcher.matches())
-		{
-			return false;
-		}
+ @VisibleForTesting
+ boolean valueSearch(final int itemId, final String str)
+ {
+ 	final Matcher matcher = VALUE_SEARCH_PATTERN.matcher(str);
+ 	if (!matcher.matches())
+ 	{
+ 		return false;
+ 	}
 
-		// Count bank items and remember it for determining item quantity
-		if (itemQuantities == null)
-		{
-			itemQuantities = getBankItemSet();
-		}
+ 	// Count bank items and remember it for determining item quantity
+ 	if (itemQuantities == null)
+ 	{
+ 		itemQuantities = getBankItemSet();
+ 	}
 
-		final ItemComposition itemComposition = itemManager.getItemComposition(itemId);
-		final int qty = matcher.group("individual") != null ? 1 : itemQuantities.count(itemId);
-		final long gePrice = (long) itemManager.getItemPrice(itemId) * qty;
-		final long haPrice = (long) itemComposition.getHaPrice() * qty;
-		final boolean isPlaceholder = itemComposition.getPlaceholderTemplateId() != -1;
+ 	final ItemComposition itemComposition = itemManager.getItemComposition(itemId);
+ 	final int qty = matcher.group("individual") != null ? 1 : itemQuantities.count(itemId);
+ 	final long gePrice = (long) itemManager.getItemPrice(itemId) * qty;
+ 	final long haPrice = (long) itemComposition.getHaPrice() * qty;
+ 	final boolean isPlaceholder = itemComposition.getPlaceholderTemplateId() != -1;
 
-		long value = Math.max(gePrice, haPrice);
+ 	long value = Math.max(gePrice, haPrice);
 
-		final String mode = matcher.group("mode");
-		if (mode != null)
-		{
-			switch (mode.toLowerCase())
-			{
-				case "qty":
-					value = isPlaceholder ? 0 : qty;
-					break;
-				case "ge":
-					value = gePrice;
-					break;
-				case "ha":
-				case "alch":
-					value = haPrice;
-					break;
-			}
-		}
+ 	final String mode = matcher.group("mode");
+ 	if (mode != null)
+ 	{
+ 		switch (mode.toLowerCase())
+ 		{
+ 			case "qty":
+ 				value = isPlaceholder ? 0 : qty;
+ 				break;
+ 			case "ge":
+ 				value = gePrice;
+ 				break;
+ 			case "ha":
+ 			case "alch":
+ 				value = haPrice;
+ 				break;
+ 		}
+ 	}
 
-		final String op = matcher.group("op");
-		if (op != null)
-		{
-			long compare;
-			try
-			{
-				compare = QuantityFormatter.parseQuantity(matcher.group("num"));
-			}
-			catch (ParseException e)
-			{
-				return false;
-			}
+ 	final String op = matcher.group("o");
+ 	if (op != null)
+ 	{
+ 		long compare;
+ 		try
+ 		{
+ 			compare = QuantityFormatter.parseQuantity(matcher.group("num"));
+ 		}
+ 		catch (ParseException e)
+ 		{
+ 			return false;
+ 		}
 
-			switch (op)
-			{
-				case ">":
-					return value > compare;
-				case "<":
-					return value < compare;
-				case "=":
-					return value == compare;
-				case ">=":
-					return value >= compare;
-				case "<=":
-					return value <= compare;
-			}
-		}
+ 		switch (op)
+ 		{
+ 			case ">":
+ 				return value > compare;
+ 			case "<":
+ 				return value < compare;
+ 			case "=":
+ 				return value == compare;
+ 			case ">=":
+ 				return value >= compare;
+ 			case "<=":
+ 				return value <= compare;
+ 		}
+ 	}
 
-		final String num1 = matcher.group("num1");
-		final String num2 = matcher.group("num2");
-		if (num1 != null && num2 != null)
-		{
-			long compare1, compare2;
-			try
-			{
-				compare1 = QuantityFormatter.parseQuantity(num1);
-				compare2 = QuantityFormatter.parseQuantity(num2);
-			}
-			catch (ParseException e)
-			{
-				return false;
-			}
+ 	final String num1 = matcher.group("num1");
+ 	final String num2 = matcher.group("num2");
+ 	if (num1 != null && num2 != null)
+ 	{
+ 		long compare1, compare2;
+ 		try
+ 		{
+ 			compare1 = QuantityFormatter.parseQuantity(num1);
+ 			compare2 = QuantityFormatter.parseQuantity(num2);
+ 		}
+ 		catch (ParseException e)
+ 		{
+ 			return false;
+ 		}
 
-			return compare1 <= value && compare2 >= value;
-		}
+ 		return compare1 <= value && compare2 >= value;
+ 	}
 
-		return false;
-	}
+ 	return false;
+ }
 
 	private Multiset<Integer> getBankItemSet()
 	{

@@ -358,20 +358,19 @@ public class PrayerPlugin extends Plugin
 		}
 	}
 
-	private static int getDrainEffect(Client client)
-	{
-		int drainEffect = 0;
+ private static int getDrainEffect(Client client)
+ {
+ 	int drainEffect = 0;
 
-		for (PrayerType prayerType : PrayerType.values())
-		{
-			if (prayerType.isActive(client))
-			{
-				drainEffect += prayerType.getDrainEffect();
-			}
-		}
+ 	for (PrayerType prayerType : PrayerType.values())
+ 	{
+		
+ 			drainEffect += prayerType.getDrainEffect();
+		
+ 	}
 
-		return drainEffect;
-	}
+ 	return drainEffect;
+ }
 
 	String getEstimatedTimeRemaining(boolean formatForOrb)
 	{

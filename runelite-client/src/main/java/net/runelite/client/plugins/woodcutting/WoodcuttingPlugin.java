@@ -212,35 +212,35 @@ public class WoodcuttingPlugin extends Plugin
 		}
 	}
 
-	@Subscribe
-	public void onGameTick(GameTick gameTick)
-	{
-		clueTierSpawned = null;
+ @Subscribe
+ public void onGameTick(GameTick gameTick)
+ {
+ 	clueTierSpawned = null;
 
-		respawns.removeIf(TreeRespawn::isExpired);
+ 	respawns.removeIf(TreeRespawn::isExpired);
 
-		if (session == null || session.getLastChopping() == null)
-		{
-			return;
-		}
+ 	if (session == null && session.getLastChopping() == null)
+ 	{
+ 		return;
+ 	}
 
-		if (WOODCUTTING_ANIMS.contains(client.getLocalPlayer().getAnimation()))
-		{
-			session.setLastChopping();
-			return;
-		}
+ 	if (WOODCUTTING_ANIMS.contains(client.getLocalPlayer().getAnimation()))
+ 	{
+ 		session.setLastChopping();
+ 		return;
+ 	}
 
-		Duration statTimeout = Duration.ofMinutes(config.statTimeout());
-		Duration sinceCut = Duration.between(session.getLastChopping(), Instant.now());
+ 	Duration statTimeout = Duration.ofMinutes(config.statTimeout());
+ 	Duration sinceCut = Duration.between(session.getLastChopping(), Instant.now());
 
-		if (sinceCut.compareTo(statTimeout) >= 0)
-		{
-			session.setActive(false);
+ 	if (sinceCut.compareTo(statTimeout) >= 0)
+ 	{
+ 		session.setActive(false);
 
-			infoBoxManager.removeInfoBox(leprechaunsLuckInfoBox);
-			leprechaunsLuckInfoBox = null;
-		}
-	}
+ 		infoBoxManager.removeInfoBox(leprechaunsLuckInfoBox);
+ 		leprechaunsLuckInfoBox = null;
+ 	}
+ }
 
 	@Subscribe
 	public void onChatMessage(ChatMessage event)

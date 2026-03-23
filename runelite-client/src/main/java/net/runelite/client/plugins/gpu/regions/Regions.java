@@ -62,101 +62,100 @@ public class Regions
 		this(new InputStreamReader(is, StandardCharsets.UTF_8), filename);
 	}
 
-	public Regions(Reader reader, String filename) throws IOException
-	{
-		BufferedReader br = new BufferedReader(reader);
-		int lineNo = 1;
-		int rx1 = 0, ry1 = 0, rx2 = 0, ry2 = 0;
-		int rid = 0;
-		Matcher m = PATTERN.matcher("");
-		for (String line; (line = br.readLine()) != null; lineNo++)
-		{
-			m.reset(line);
-			int end = 0;
-			while (end < line.length())
-			{
-				m.region(end, line.length());
-				if (!m.find())
-				{
-					throw new IllegalArgumentException("Unexpected: \"" + line.substring(end) + "\" (" + filename + ":" + lineNo + ")");
-				}
-				end = m.end();
+ public Regions(Reader reader, String filename) throws IOException
+ {
+ 	BufferedReader br = new BufferedReader(reader);
+ 	int lineNo = 1;
+ 	int rx1 = 0, ry1 = 0, rx2 = 0, ry2 = 0;
+ 	int rid = 0;
+ 	Matcher m = PATTERN.matcher("");
+ 	for (String line; (line = br.readLine()) != null; lineNo++)
+ 	{
+ 		m.reset(line);
+ 		int end = 0;
+ 		while (end < line.length())
+ 		{
+ 			m.region(end, line.length());
+ 			if (!m.find())
+ 			{
+ 				throw new IllegalArgumentException("Unexpected: \"" + line.substring(end) + "\" (" + filename + ":" + lineNo + ")");
+ 			}
+ 			end = m.end();
 
-				String expr = m.group("expr");
-				if (expr == null || expr.length() <= 0 || expr.startsWith("//"))
-				{
-					continue;
-				}
+ 			String expr = m.group("expr");
+ 			if (expr == null || expr.length() <= 0 || expr.startsWith("//"))
+ 			{
+ 				continue;
+ 			}
 
-				char cha = expr.charAt(0);
-				switch (cha)
-				{
-					case 'n':
-						rid++;
-						break;
-					case 'm':
-						rx2 = rx1 = Integer.parseInt(m.group("mrx"));
-						ry2 = ry1 = Integer.parseInt(m.group("mry"));
-						break;
-					case 'r':
-					case 'R':
-						if (cha == 'r')
-						{
-							rx2 = rx1 = Integer.parseInt(m.group("rx"));
-							ry2 = ry1 = Integer.parseInt(m.group("ry"));
-						}
-						else
-						{
-							rx1 = Integer.parseInt(m.group("rx1"));
-							ry1 = Integer.parseInt(m.group("ry1"));
-							rx2 = Integer.parseInt(m.group("rx2"));
-							ry2 = Integer.parseInt(m.group("ry2"));
-						}
-						// fallthrough
-					case 'c':
-					case 'C':
-						int cx1 = rx1 * 8;
-						int cy1 = ry1 * 8;
-						int cx2 = rx2 * 8 + 7;
-						int cy2 = ry2 * 8 + 7;
-						if (cha == 'c')
-						{
-							cx2 = cx1 = cx1 + Integer.parseInt(m.group("cx"));
-							cy2 = cy1 = cy1 + Integer.parseInt(m.group("cy"));
-						}
-						else if (cha == 'C')
-						{
-							cx2 = cx1 + Integer.parseInt(m.group("cx2"));
-							cy2 = cy1 + Integer.parseInt(m.group("cy2"));
-							cx1 = cx1 + Integer.parseInt(m.group("cx1"));
-							cy1 = cy1 + Integer.parseInt(m.group("cy1"));
-						}
+ 			char cha = expr.charAt(0);
+ 			switch (cha)
+ 			{
+ 				case 'n':
+ 					rid++;
+ 					break;
+ 				case 'm':
+ 					rx2 = rx1 = Integer.parseInt(m.group("mrx"));
+ 					ry2 = ry1 = Integer.parseInt(m.group("mry"));
+ 					break;
+ 				case 'r':
+ 				case 'R':
+ 					if (cha == 'r')
+ 					{
+ 						rx2 = rx1 = Integer.parseInt(m.group("rx"));
+ 						ry2 = ry1 = Integer.parseInt(m.group("ry"));
+ 					}
+ 					else
+ 					{
+ 						rx1 = Integer.parseInt(m.group("rx1"));
+ 						ry1 = Integer.parseInt(m.group("ry1"));
+ 						rx2 = Integer.parseInt(m.group("rx2"));
+ 											}
+ 					// fallthrough
+ 				case 'c':
+ 				case 'C':
+ 					int cx1 = rx1 * 8;
+ 					int cy1 = ry1 * 8;
+ 					int cx2 = rx2 * 8 + 7;
+ 					int cy2 = ry2 * 8 + 7;
+ 					if (cha == 'c')
+ 					{
+ 						cx2 = cx1 = cx1 + Integer.parseInt(m.group("cx"));
+ 						cy2 = cy1 = cy1 + Integer.parseInt(m.group("cy"));
+ 					}
+ 					else if (cha == 'C')
+ 					{
+ 						cx2 = cx1 + Integer.parseInt(m.group("cx2"));
+ 						cy2 = cy1 + Integer.parseInt(m.group("cy2"));
+ 						cx1 = cx1 + Integer.parseInt(m.group("cx1"));
+ 						cy1 = cy1 + Integer.parseInt(m.group("cy1"));
+ 					}
 
-						if (cx1 > cx2 || cy1 > cy2)
-						{
-							throw new IllegalArgumentException("First coord must be before second (" + filename + ":" + lineNo + ")");
-						}
+ 					if (cx1 > cx2 || cy1 > cy2)
+ 					{
+ 						throw new IllegalArgumentException("First coord must be before second (" + filename + ":" + lineNo + ")");
+ 					}
 
-						Region r = new Region();
-						r.id = rid;
-						r.cx1 = cx1;
-						r.cy1 = cy1;
-						r.cx2 = cx2;
-						r.cy2 = cy2;
-						regions.add(r);
+ 					Region r = new Region();
+ 					r.id = rid;
+ 					r.cx1 = cx1;
+ 					r.cy1 = cy1;
+ 					r.cx2 = cx2;
+ 					r.cy2 = cy2;
+ 					regions.add(r);
 
-						// mark the affected regions as in uses
-						for (int rx = rx1; rx <= rx2; ++rx)
-						{
-							for (int ry = ry1; ry <= ry2; ++ry)
-							{
-								markRegion(rx, ry);
-							}
-						}
-				}
-			}
-		}
-	}
+ 					// mark the affected regions as in uses
+ 					for (int rx = rx1; rx <= rx2; ++rx)
+ 					{
+ 						for (int ry = ry1; ry <= ry2; ++ry)
+ 						{
+ 							markRegion(rx, ry);
+ 						}
+ 					}
+ 			}
+ 		}
+ 	}
+ }
 
 	public int getRegionId(int cx, int cy)
 	{

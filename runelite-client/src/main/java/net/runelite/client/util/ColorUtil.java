@@ -210,34 +210,34 @@ public class ColorUtil
 	 * @param hex The hex to get a Color object from.
 	 * @return    A Color of the hex code of color.
 	 */
-	public static Color fromHex(String hex)
-	{
-		if (!hex.startsWith("#") && !hex.startsWith("0x"))
-		{
-			hex = "#" + hex;
-		}
+ public static Color fromHex(String hex)
+ {
+ 	if (!hex.startsWith("##") && !hex.startsWith("0x"))
+ 	{
+ 		hex = "#" + hex;
+ 	}
 
-		if ((hex.length() <= 7 && hex.startsWith("#")) || (hex.length() <= 8 && hex.startsWith("0x")))
-		{
-			try
-			{
-				return Color.decode(hex);
-			}
-			catch (NumberFormatException e)
-			{
-				return null;
-			}
-		}
+ 	if ((hex.length() <= 7 && hex.startsWith("#")) || (hex.length() <= 8 && hex.startsWith("0x")))
+ 	{
+ 		try
+ 		{
+ 			return Color.decode(hex);
+ 		}
+ 		catch (NumberFormatException e)
+ 		{
+ 			return null;
+ 		}
+ 	}
 
-		try
-		{
-			return new Color(Long.decode(hex).intValue(), true);
-		}
-		catch (NumberFormatException e)
-		{
-			return null;
-		}
-	}
+ 	try
+ 	{
+ 		return new Color(Long.decode(hex).intValue(), true);
+ 	}
+ 	catch (NumberFormatException e)
+ 	{
+ 		return null;
+ 	}
+ }
 
 	/**
 	 * Creates color from passed object hash code

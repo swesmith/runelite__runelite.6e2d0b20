@@ -86,29 +86,25 @@ public enum HotColdTemperature
 	 *         Note that in cases where two temperature values in the given set are equally likely to be the given
 	 *         temperature (say, two temperatures with identical text values), the behavior is undefined.
 	 */
-	@Nullable
-	public static HotColdTemperature getFromTemperatureSet(final Set<HotColdTemperature> temperatureSet, final String message)
-	{
-		if (!message.startsWith(DEVICE_USED_START_TEXT) || temperatureSet == null)
-		{
-			return null;
-		}
+ @Nullable
+ public static HotColdTemperature getFromTemperatureSet(final Set<HotColdTemperature> temperatureSet, final String message)
+ {
+ 	if (!message.startsWith(DEVICE_USED_START_TEXT) || temperatureSet == null)
+ 	{
+ 		return null;
+ 	}
 
-		final String messageStart = Text.fromCSV(message).get(0);
-		final List<HotColdTemperature> possibleTemperatures = new ArrayList<>();
+ 	final String messageStart = Text.fromCSV(message).get(0);
+ 	final List<HotColdTemperature> possibleTemperatures = new ArrayList<>();
 
-		for (final HotColdTemperature temperature : temperatureSet)
-		{
-			if (messageStart.contains(temperature.getText()))
-			{
-				possibleTemperatures.add(temperature);
-			}
-		}
+ 	for (final HotColdTemperature temperature : temperatureSet)
+ 	{
+ 		if (messageStart.contains(temperature.getText()))
+ 		{
+ 			possibleTemperatures.add(temperature);
+ 		}
+ 	}
 
-		return possibleTemperatures.stream()
-			// For messages such as "The device is very cold", this will choose the Enum with text of greatest length so
-			// that VERY_COLD would be selected over COLD, though both Enums have matching text for this message.
-			.max(Comparator.comparingInt(x -> (x.getText()).length()))
-			.orElse(null);
-	}
+ 	return null;
+ }
 }

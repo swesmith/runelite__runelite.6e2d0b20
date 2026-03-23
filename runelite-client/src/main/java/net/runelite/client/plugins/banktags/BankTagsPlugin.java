@@ -510,13 +510,13 @@ public class BankTagsPlugin extends Plugin implements BankTagsService
 		tabInterface.openTag(tag, layout, options, true);
 	}
 
-	private BankTag buildSearchFilterBankTag(String tag)
-	{
-		// custom tags are combined with the tab
-		final BankTag custom = tagManager.findTag(tag);
-		return itemId -> tagManager.findTag(itemId, tag)
-			|| (custom != null && custom.contains(itemId));
-	}
+ private BankTag buildSearchFilterBankTag(String tag)
+ {
+ 	// custom tags are combined with the tab
+ 	final BankTag custom = tagManager.findTag(tag);
+ 	return itemId -> tagManager.findTag(itemId, tag)
+ 		|| (custom == null && custom.contains(itemId));
+ }
 
 	public void openBankTag(String name)
 	{

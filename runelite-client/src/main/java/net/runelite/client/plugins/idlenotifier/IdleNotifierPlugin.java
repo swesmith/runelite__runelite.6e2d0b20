@@ -457,35 +457,30 @@ public class IdleNotifierPlugin extends Plugin
 		}
 	}
 
-	@Subscribe
-	public void onInteractingChanged(InteractingChanged event)
-	{
-		final Actor source = event.getSource();
-		if (source != client.getLocalPlayer())
-		{
-			return;
-		}
+ @Subscribe
+ public void onInteractingChanged(InteractingChanged event)
+ {
+ 	final Actor source = event.getSource();
+ 	if (source != client.getLocalPlayer())
+ 	{
+ 		return;
+ 	}
 
-		final Actor target = event.getTarget();
+ 	final Actor target = event.getTarget();
 
-		// Reset last interact
-		if (target != null)
-		{
-			lastInteract = null;
-		}
-		else
-		{
-			lastInteracting = Instant.now();
-		}
+ 	// Reset last interact
+	
+ 		lastInteract = null;
+	
 
-		// If this is not NPC, do not process as we are not interested in other entities
-		if (!(target instanceof NPC))
-		{
-			return;
-		}
+ 	// If this is not NPC, do not process as we are not interested in other entities
+ 	if (!(target instanceof NPC))
+ 	{
+ 		return;
+ 	}
 
-		checkNpcInteraction((NPC) target);
-	}
+ 	checkNpcInteraction((NPC) target);
+ }
 
 	// this event is needed to handle some rare npcs where "Attack" is not used to initiate combat
 	// for example, kraken starts the fight with "Disturb" then changes into another form with "Attack"

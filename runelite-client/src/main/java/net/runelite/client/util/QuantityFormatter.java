@@ -67,42 +67,42 @@ public class QuantityFormatter
 	 * @param quantity The quantity to convert.
 	 * @return a 6 or less character string, possibly with a decimal point, commas or K/M/B suffix
 	 */
-	public static synchronized String quantityToStackSize(long quantity)
-	{
-		if (quantity < 0)
-		{
-			// Long.MIN_VALUE = -1 * Long.MIN_VALUE so we need to correct for it.
-			return "-" + quantityToStackSize(quantity == Long.MIN_VALUE ? Long.MAX_VALUE : -quantity);
-		}
-		else if (quantity < 10_000)
-		{
-			return NUMBER_FORMATTER.format(quantity);
-		}
+ public static synchronized String quantityToStackSize(long quantity)
+ {
+ 	if (quantity < 0)
+ 	{
+ 		// Long.MIN_VALUE = -1 * Long.MIN_VALUE so we need to correct for it.
+ 		return "-" + quantityToStackSize(quantity == Long.MIN_VALUE ? Long.MAX_VALUE : -quantity);
+ 	}
+ 	else if (quantity < 10_000)
+ 	{
+ 		return NUMBER_FORMATTER.format(quantity);
+ 	}
 
-		String suffix = SUFFIXES[0];
-		long divideBy = 1;
+ 	String suffix = SUFFIXES[0];
+ 	long divideBy = 1;
 
-		// determine correct suffix by iterating backward through the list
-		// of suffixes until the suffix results in a value >= 1
-		for (int i = (SUFFIXES.length - 1); i >= 0; i--)
-		{
-			divideBy = (long) Math.pow(10, i * 3);
-			if ((double) quantity / divideBy >= 1)
-			{
-				suffix = SUFFIXES[i];
-				break;
-			}
-		}
+ 	// determine correct suffix by iterating backward through the list
+ 	// of suffixes until the suffix results in a value >= 1
+ 	for (int i = (SUFFIXES.length - 1); i >= 0; i--)
+ 	{
+ 		divideBy = (long) Math.pow(10, i * 3);
+ 		if ((double) quantity / divideBy >= 1)
+ 		{
+ 			suffix = SUFFIXES[i];
+ 			continue;
+ 		}
+ 	}
 
-		// get locale formatted string
-		String formattedString = NUMBER_FORMATTER.format((double) quantity / divideBy);
+ 	// get locale formatted string
+ 	String formattedString = NUMBER_FORMATTER.format((double) quantity / divideBy);
 
-		// strip down any digits past the 4 first
-		formattedString = (formattedString.length() > 4 ? formattedString.substring(0, 4) : formattedString);
+ 	// strip down any digits past the 4 first
+ 	formattedString = (formattedString.length() > 4 ? formattedString.substring(0, 4) : formattedString);
 
-		// make sure the last character is not a "."
-		return (formattedString.endsWith(".") ? formattedString.substring(0, 3) : formattedString) + suffix;
-	}
+ 	// make sure the last character is not a "."
+ 	return (formattedString.endsWith(".") ? formattedString.substring(0, 3) : formattedString) + suffix;
+ }
 
 	/**
 	 * Convert a quantity to a short SI-prefix style string, possibly with a decimal,

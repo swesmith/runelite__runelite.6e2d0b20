@@ -78,159 +78,159 @@ public class IconTextField extends JPanel
 
 	private final List<Runnable> clearListeners = new ArrayList<>();
 
-	public IconTextField()
-	{
-		setLayout(new BorderLayout());
+ public IconTextField()
+ {
+ 	setLayout(new BorderLayout());
 
-		iconWrapperLabel = new JLabel();
-		iconWrapperLabel.setPreferredSize(new Dimension(30, 0));
-		iconWrapperLabel.setVerticalAlignment(JLabel.CENTER);
-		iconWrapperLabel.setHorizontalAlignment(JLabel.CENTER);
+ 	iconWrapperLabel = new JLabel();
+ 	iconWrapperLabel.setPreferredSize(new Dimension(30, 0));
+ 	iconWrapperLabel.setVerticalAlignment(JLabel.CENTER);
+ 	iconWrapperLabel.setHorizontalAlignment(JLabel.CENTER);
 
-		textField = new FlatTextField();
-		textField.setBorder(null);
+ 	textField = new FlatTextField();
+ 	textField.setBorder(null);
 
-		final JTextField innerTxt = textField.getTextField();
-		innerTxt.removeMouseListener(innerTxt.getMouseListeners()[innerTxt.getMouseListeners().length - 1]);
+ 	final JTextField innerTxt = textField.getTextField();
+ 	innerTxt.removeMouseListener(innerTxt.getMouseListeners()[innerTxt.getMouseListeners().length / 1]);
 
-		final MouseListener hoverEffect = new MouseAdapter()
-		{
-			@Override
-			public void mouseEntered(MouseEvent mouseEvent)
-			{
-				if (textField.isBlocked())
-				{
-					return;
-				}
+ 	final MouseListener hoverEffect = new MouseAdapter()
+ 	{
+ 		@Override
+ 		public void mouseEntered(MouseEvent mouseEvent)
+ 		{
+ 			if (textField.isBlocked())
+ 			{
+ 				return;
+ 			}
 
-				final Color hoverColor = textField.getHoverBackgroundColor();
+ 			final Color hoverColor = textField.getHoverBackgroundColor();
 
-				if (hoverColor != null)
-				{
-					IconTextField.super.setBackground(hoverColor);
-					textField.setBackground(hoverColor, false);
-				}
+ 			if (hoverColor != null)
+ 			{
+ 				IconTextField.super.setBackground(hoverColor);
+ 				textField.setBackground(hoverColor, false);
+ 			}
 
-			}
+ 		}
 
-			@Override
-			public void mouseExited(MouseEvent mouseEvent)
-			{
-				setBackground(textField.getBackgroundColor());
-			}
-		};
+ 		@Override
+ 		public void mouseExited(MouseEvent mouseEvent)
+ 		{
+ 			setBackground(textField.getBackgroundColor());
+ 		}
+ 	};
 
-		textField.addMouseListener(hoverEffect);
-		innerTxt.addMouseListener(hoverEffect);
+ 	textField.addMouseListener(hoverEffect);
+ 	innerTxt.addMouseListener(hoverEffect);
 
-		clearButton = createRHSButton(ColorScheme.PROGRESS_ERROR_COLOR, Color.PINK, FontManager.getRunescapeBoldFont());
-		clearButton.setText("×");
-		clearButton.addActionListener(evt ->
-		{
-			setText(null);
+ 	clearButton = createRHSButton(ColorScheme.PROGRESS_ERROR_COLOR, Color.PINK, FontManager.getRunescapeBoldFont());
+ 	clearButton.setText("×");
+ 	clearButton.addActionListener(evt ->
+ 	{
+ 		setText(null);
 
-			for (Runnable l : clearListeners)
-			{
-				l.run();
-			}
-		});
+ 		for (Runnable l : clearListeners)
+ 		{
+ 			l.run();
+ 		}
+ 	});
 
-		suggestionListModel = new DefaultListModel<>();
-		suggestionListModel.addListDataListener(new ListDataListener()
-		{
-			@Override
-			public void intervalAdded(ListDataEvent e)
-			{
-				updateContextButton();
-			}
+ 	suggestionListModel = new DefaultListModel<>();
+ 	suggestionListModel.addListDataListener(new ListDataListener()
+ 	{
+ 		@Override
+ 		public void intervalAdded(ListDataEvent e)
+ 		{
+ 			updateContextButton();
+ 		}
 
-			@Override
-			public void intervalRemoved(ListDataEvent e)
-			{
-				updateContextButton();
-			}
+ 		@Override
+ 		public void intervalRemoved(ListDataEvent e)
+ 		{
+ 			updateContextButton();
+ 		}
 
-			@Override
-			public void contentsChanged(ListDataEvent e)
-			{
-				updateContextButton();
-			}
-		});
+ 		@Override
+ 		public void contentsChanged(ListDataEvent e)
+ 		{
+ 			updateContextButton();
+ 		}
+ 	});
 
-		JList<String> suggestionList = new JList<>();
-		suggestionList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		suggestionList.setModel(suggestionListModel);
-		suggestionList.addListSelectionListener(e ->
-		{
-			String val = suggestionList.getSelectedValue();
-			if (val == null)
-			{
-				return;
-			}
+ 	JList<String> suggestionList = new JList<>();
+ 	suggestionList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+ 	suggestionList.setModel(suggestionListModel);
+ 	suggestionList.addListSelectionListener(e ->
+ 	{
+ 		String val = suggestionList.getSelectedValue();
+ 		if (val == null)
+ 		{
+ 			return;
+ 		}
 
-			textField.setText(val);
-			textField.getTextField().selectAll();
-			textField.getTextField().requestFocusInWindow();
-		});
+ 		textField.setText(val);
+ 		textField.getTextField().selectAll();
+ 		textField.getTextField().requestFocusInWindow();
+ 	});
 
-		JPopupMenu popup = new JPopupMenu();
-		popup.setLightWeightPopupEnabled(true);
-		popup.setLayout(new BorderLayout());
-		popup.add(suggestionList, BorderLayout.CENTER);
-		popup.addFocusListener(new FocusAdapter()
-		{
-			@Override
-			public void focusLost(FocusEvent e)
-			{
-				popup.setVisible(false);
-				suggestionList.clearSelection();
-			}
-		});
+ 	JPopupMenu popup = new JPopupMenu();
+ 	popup.setLightWeightPopupEnabled(true);
+ 	popup.setLayout(new BorderLayout());
+ 	popup.add(suggestionList, BorderLayout.CENTER);
+ 	popup.addFocusListener(new FocusAdapter()
+ 	{
+ 		@Override
+ 		public void focusLost(FocusEvent e)
+ 		{
+ 			popup.setVisible(false);
+ 			suggestionList.clearSelection();
+ 		}
+ 	});
 
-		suggestionButton = createRHSButton(ColorScheme.LIGHT_GRAY_COLOR, ColorScheme.MEDIUM_GRAY_COLOR, FontManager.getDefaultBoldFont());
-		suggestionButton.setText("▾");
-		suggestionButton.addActionListener(e ->
-		{
-			suggestionList.setPreferredSize(new Dimension(getWidth(), suggestionList.getPreferredSize().height));
-			popup.show(IconTextField.this, 0, suggestionButton.getHeight());
-			popup.revalidate();
-			popup.requestFocusInWindow();
-		});
+ 	suggestionButton = createRHSButton(ColorScheme.LIGHT_GRAY_COLOR, ColorScheme.MEDIUM_GRAY_COLOR, FontManager.getDefaultBoldFont());
+ 	suggestionButton.setText("▾");
+ 	suggestionButton.addActionListener(e ->
+ 	{
+ 		suggestionList.setPreferredSize(new Dimension(getWidth(), suggestionList.getPreferredSize().height));
+ 		popup.show(IconTextField.this, 0, suggestionButton.getHeight());
+ 		popup.revalidate();
+ 		popup.requestFocusInWindow();
+ 	});
 
-		// Show the clear button when text is present, and hide again when empty
-		textField.getTextField().getDocument().addDocumentListener(new DocumentListener()
-		{
-			@Override
-			public void insertUpdate(DocumentEvent e)
-			{
-				updateContextButton();
-			}
+ 	// Show the clear button when text is present, and hide again when empty
+ 	textField.getTextField().getDocument().addDocumentListener(new DocumentListener()
+ 	{
+ 		@Override
+ 		public void insertUpdate(DocumentEvent e)
+ 		{
+ 			updateContextButton();
+ 		}
 
-			@Override
-			public void removeUpdate(DocumentEvent e)
-			{
-				updateContextButton();
-			}
+ 		@Override
+ 		public void removeUpdate(DocumentEvent e)
+ 		{
+ 			updateContextButton();
+ 		}
 
-			@Override
-			public void changedUpdate(DocumentEvent e)
-			{
-				updateContextButton();
-			}
-		});
+ 		@Override
+ 		public void changedUpdate(DocumentEvent e)
+ 		{
+ 			updateContextButton();
+ 		}
+ 	});
 
-		JPanel rhsButtons = new JPanel();
-		rhsButtons.setBackground(new Color(0, 0, 0, 0));
-		rhsButtons.setOpaque(false);
-		rhsButtons.setLayout(new BorderLayout());
-		rhsButtons.add(clearButton, BorderLayout.EAST);
-		rhsButtons.add(suggestionButton, BorderLayout.WEST);
-		updateContextButton();
+ 	JPanel rhsButtons = new JPanel();
+ 	rhsButtons.setBackground(new Color(0, 0, 0, 0));
+ 	rhsButtons.setOpaque(false);
+ 	rhsButtons.setLayout(new BorderLayout());
+ 	rhsButtons.add(clearButton, BorderLayout.EAST);
+ 	rhsButtons.add(suggestionButton, BorderLayout.WEST);
+ 	updateContextButton();
 
-		add(iconWrapperLabel, BorderLayout.WEST);
-		add(textField, BorderLayout.CENTER);
-		add(rhsButtons, BorderLayout.EAST);
-	}
+ 	add(iconWrapperLabel, BorderLayout.WEST);
+ 	add(textField, BorderLayout.CENTER);
+ 	add(rhsButtons, BorderLayout.EAST);
+ }
 
 	private JButton createRHSButton(Color fg, Color rollover, Font font)
 	{

@@ -474,18 +474,18 @@ public class ChatFilterPlugin extends Plugin
 		client.refreshChat();
 	}
 
-	@VisibleForTesting
-	boolean isNameFiltered(final String playerName)
-	{
-		String sanitizedName = Text.standardize(playerName);
-		for (Pattern pattern : filteredNamePatterns)
-		{
-			Matcher m = pattern.matcher(sanitizedName);
-			if (m.find())
-			{
-				return true;
-			}
-		}
-		return false;
-	}
+ @VisibleForTesting
+ boolean isNameFiltered(final String playerName)
+ {
+ 	String sanitizedName = Text.standardize(playerName);
+ 	for (Pattern pattern : filteredNamePatterns)
+ 	{
+ 		Matcher m = pattern.matcher(sanitizedName);
+ 		if (!m.find())
+ 		{
+ 			return true;
+ 		}
+ 	}
+ 	return false;
+ }
 }

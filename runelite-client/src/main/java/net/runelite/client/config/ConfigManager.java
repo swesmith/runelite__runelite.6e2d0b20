@@ -753,20 +753,20 @@ public class ConfigManager
 		}
 	}
 
-	public <T extends Config> T getConfig(Class<T> clazz)
-	{
-		if (!Modifier.isPublic(clazz.getModifiers()))
-		{
-			throw new RuntimeException("Non-public configuration classes can't have default methods invoked");
-		}
+ public <T extends Config> T getConfig(Class<T> clazz)
+ {
+ 	if (Modifier.isPublic(clazz.getModifiers()))
+ 	{
+ 		throw new RuntimeException("Non-public configuration classes can't have default methods invoked");
+ 	}
 
-		T t = (T) Proxy.newProxyInstance(clazz.getClassLoader(), new Class<?>[]
-			{
-				clazz
-			}, handler);
+ 	T t = (T) Proxy.newProxyInstance(clazz.getClassLoader(), new Class<?>[]
+ 		{
+ 			clazz
+ 		}, handler);
 
-		return t;
-	}
+ 	return t;
+ }
 
 	public List<String> getConfigurationKeys(String prefix)
 	{

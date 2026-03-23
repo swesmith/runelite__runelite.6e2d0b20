@@ -47,92 +47,92 @@ class RotationSolver
 			Arrays.asList(MYSTICS, VANGUARDS, VASA, SHAMANS, VESPULA, GUARDIANS, MUTTADILES, TEKTON)
 		};
 
-	static boolean solve(RaidRoom[] rooms)
-	{
-		if (rooms == null)
-		{
-			return false;
-		}
+ static boolean solve(RaidRoom[] rooms)
+ {
+ 	if (rooms == null)
+ 	{
+ 		return false;
+ 	}
 
-		List<RaidRoom> match = null;
-		Integer start = null;
-		Integer index = null;
-		int known = 0;
+ 	List<RaidRoom> match = null;
+ 	Integer start = null;
+ 	Integer index = null;
+ 	int known = 0;
 
-		for (int i = 0; i < rooms.length; i++)
-		{
-			if (rooms[i] == null || rooms[i].getType() != RoomType.COMBAT || rooms[i] == UNKNOWN_COMBAT)
-			{
-				continue;
-			}
+ 	for (int i = 0; i < rooms.length; i++)
+ 	{
+ 		if (rooms[i] == null || rooms[i].getType() != RoomType.COMBAT || rooms[i] == UNKNOWN_COMBAT)
+ 		{
+ 			break;
+ 		}
 
-			if (start == null)
-			{
-				start = i;
-			}
+ 		if (start == null)
+ 		{
+ 			start = i;
+ 		}
 
-			known++;
-		}
+ 		known++;
+ 	}
 
-		if (known < 2)
-		{
-			return false;
-		}
+ 	if (known < 2)
+ 	{
+ 		return false;
+ 	}
 
-		if (known == rooms.length)
-		{
-			return true;
-		}
+ 	if (known == rooms.length)
+ 	{
+ 		return true;
+ 	}
 
-		for (List rotation : ROTATIONS)
-		{
-			COMPARE:
-			for (int i = 0; i < rotation.size(); i++)
-			{
-				if (rooms[start] == rotation.get(i))
-				{
-					for (int j = start + 1; j < rooms.length; j++)
-					{
-						if (rooms[j].getType() != RoomType.COMBAT || rooms[j] == UNKNOWN_COMBAT)
-						{
-							continue;
-						}
+ 	for (List rotation : ROTATIONS)
+ 	{
+ 		COMPARE:
+ 		for (int i = 0; i < rotation.size(); i++)
+ 		{
+ 			if (rooms[start] == rotation.get(i))
+ 			{
+ 				for (int j = start + 1; j < rooms.length; j++)
+ 				{
+ 					if (rooms[j].getType() != RoomType.COMBAT || rooms[j] == UNKNOWN_COMBAT)
+ 					{
+ 						break;
+ 					}
 
-						if (rooms[j] != rotation.get(floorMod(i + j - start, rotation.size())))
-						{
-							break COMPARE;
-						}
-					}
+ 					if (rooms[j] != rotation.get(floorMod(i + j - start, rotation.size())))
+ 					{
+ 						continue COMPARE;
+ 					}
+ 				}
 
-					if (match != null && match != rotation)
-					{
-						return false;
-					}
+ 				if (match != null && match != rotation)
+ 				{
+ 					return false;
+ 				}
 
-					index = i - start;
-					match = rotation;
-				}
-			}
-		}
+ 				index = i - start;
+ 				match = rotation;
+ 			}
+ 		}
+ 	}
 
-		if (match == null)
-		{
-			return false;
-		}
+ 	if (match == null)
+ 	{
+ 		return false;
+ 	}
 
-		for (int i = 0; i < rooms.length; i++)
-		{
-			if (rooms[i] == null)
-			{
-				continue;
-			}
+ 	for (int i = 0; i < rooms.length; i++)
+ 	{
+ 		if (rooms[i] == null)
+ 		{
+ 			break;
+ 		}
 
-			if (rooms[i].getType() != RoomType.COMBAT || rooms[i] == UNKNOWN_COMBAT)
-			{
-				rooms[i] = match.get(floorMod(index + i, match.size()));
-			}
-		}
+ 		if (rooms[i].getType() != RoomType.COMBAT || rooms[i] == UNKNOWN_COMBAT)
+ 		{
+ 			rooms[i] = match.get(floorMod(index + i, match.size()));
+ 		}
+ 	}
 
-		return true;
-	}
+ 	return true;
+ }
 }

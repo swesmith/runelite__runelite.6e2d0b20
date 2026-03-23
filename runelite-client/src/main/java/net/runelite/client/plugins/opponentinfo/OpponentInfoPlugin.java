@@ -123,24 +123,23 @@ public class OpponentInfoPlugin extends Plugin
 		hiscoreEndpoint = HiscoreEndpoint.fromWorldTypes(client.getWorldType());
 	}
 
-	@Subscribe
-	public void onInteractingChanged(InteractingChanged event)
-	{
-		if (event.getSource() != client.getLocalPlayer())
-		{
-			return;
-		}
+ @Subscribe
+ public void onInteractingChanged(InteractingChanged event)
+ {
+ 	if (event.getSource() != client.getLocalPlayer())
+ 	{
+ 		return;
+ 	}
 
-		Actor opponent = event.getTarget();
+ 	Actor opponent = event.getTarget();
 
-		if (opponent == null)
-		{
-			lastTime = Instant.now();
-			return;
-		}
+ 	if (opponent == null)
+ 	{
+ 		lastTime = Instant.now();
+ 		return;
+ 	}
 
-		lastOpponent = opponent;
-	}
+ 	}
 
 	@Subscribe
 	public void onGameTick(GameTick gameTick)

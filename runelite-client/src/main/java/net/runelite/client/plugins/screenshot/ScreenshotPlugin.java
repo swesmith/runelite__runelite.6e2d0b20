@@ -345,209 +345,209 @@ public class ScreenshotPlugin extends Plugin
 		kickPlayerName = (String) objectStack[objectStackSize - 1];
 	}
 
-	@Subscribe
-	public void onChatMessage(ChatMessage event)
-	{
-		if (event.getType() != ChatMessageType.GAMEMESSAGE
-			&& event.getType() != ChatMessageType.SPAM
-			&& event.getType() != ChatMessageType.TRADE
-			&& event.getType() != ChatMessageType.FRIENDSCHATNOTIFICATION)
-		{
-			return;
-		}
+ @Subscribe
+ public void onChatMessage(ChatMessage event)
+ {
+ 	if (event.getType() != ChatMessageType.GAMEMESSAGE
+ 		&& event.getType() != ChatMessageType.SPAM
+ 		&& event.getType() != ChatMessageType.TRADE
+ 		&& event.getType() != ChatMessageType.FRIENDSCHATNOTIFICATION)
+ 	{
+ 		return;
+ 	}
 
-		String chatMessage = event.getMessage();
+ 	String chatMessage = event.getMessage();
 
-		if (chatMessage.contains("You have completed") && chatMessage.contains("Treasure"))
-		{
-			Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
-			if (m.find())
-			{
-				clueNumber = Integer.valueOf(m.group().replace(",", ""));
-				clueType = chatMessage.substring(chatMessage.lastIndexOf(m.group()) + m.group().length() + 1, chatMessage.indexOf("Treasure") - 1);
-				return;
-			}
-		}
+ 	if (chatMessage.contains("You have completed") && chatMessage.contains("Treasure"))
+ 	{
+ 		Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
+ 		if (m.find())
+ 		{
+ 			clueNumber = Integer.valueOf(m.group().replace(",", ""));
+ 			clueType = chatMessage.substring(chatMessage.lastIndexOf(m.group()) + m.group().length() + 1, chatMessage.indexOf("Treasure") - 1);
+ 			return;
+ 		}
+ 	}
 
-		if (chatMessage.startsWith("Your Barrows chest count is"))
-		{
-			Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
-			if (m.find())
-			{
-				killType = KillType.BARROWS;
-				killCountNumber = Integer.valueOf(m.group().replace(",", ""));
-				return;
-			}
-		}
+ 	if (chatMessage.startsWith("Your Barrows chest count is"))
+ 	{
+ 		Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
+ 		if (m.find())
+ 		{
+ 			killType = KillType.BARROWS;
+ 			killCountNumber = Integer.valueOf(m.group().replace(",", ""));
+ 			return;
+ 		}
+ 	}
 
-		if (chatMessage.startsWith("Your completed Chambers of Xeric count is:"))
-		{
-			Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
-			if (m.find())
-			{
-				killType = KillType.COX;
-				killCountNumber = Integer.valueOf(m.group().replace(",", ""));
-				return;
-			}
-		}
+ 	if (chatMessage.startsWith("Your completed Chambers of Xeric count is:"))
+ 	{
+ 		Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
+ 		if (m.find())
+ 		{
+ 			killType = KillType.COX;
+ 			killCountNumber = Integer.valueOf(m.group().replace(",", ""));
+ 			return;
+ 		}
+ 	}
 
-		if (chatMessage.startsWith("Your completed Chambers of Xeric Challenge Mode count is:"))
-		{
-			Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
-			if (m.find())
-			{
-				killType = KillType.COX_CM;
-				killCountNumber = Integer.valueOf(m.group().replace(",", ""));
-				return;
-			}
-		}
+ 	if (chatMessage.startsWith("Your completed Chambers of Xeric Challenge Mode count is:"))
+ 	{
+ 		Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
+ 		if (m.find())
+ 		{
+ 			killType = KillType.COX_CM;
+ 			killCountNumber = Integer.valueOf(m.group().replace(",", ""));
+ 			return;
+ 		}
+ 	}
 
-		if (chatMessage.startsWith("Your completed Theatre of Blood"))
-		{
-			Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
-			if (m.find())
-			{
-				killType = chatMessage.contains("Hard Mode") ? KillType.TOB_HM : (chatMessage.contains("Story Mode") ? KillType.TOB_SM : KillType.TOB);
-				killCountNumber = Integer.valueOf(m.group().replace(",", ""));
-				return;
-			}
-		}
+ 	if (chatMessage.startsWith("Your completed Theatre of Blood"))
+ 	{
+ 		Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
+ 		if (m.find())
+ 		{
+ 			killType = chatMessage.contains("Hard Mode") ? KillType.TOB_HM : (chatMessage.contains("Story Mode") ? KillType.TOB_SM : KillType.TOB);
+ 			killCountNumber = Integer.valueOf(m.group().replace(",", ""));
+ 			return;
+ 		}
+ 	}
 
-		if (chatMessage.startsWith("Your completed Tombs of Amascut"))
-		{
-			Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
-			if (m.find())
-			{
-				killType = chatMessage.contains("Expert Mode") ? KillType.TOA_EXPERT_MODE :
-					chatMessage.contains("Entry Mode") ? KillType.TOA_ENTRY_MODE :
-						KillType.TOA;
-				killCountNumber = Integer.valueOf(m.group().replace(",", ""));
-				return;
-			}
-		}
+ 	if (chatMessage.startsWith("Your completed Tombs of Amascut"))
+ 	{
+ 		Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
+ 		if (m.find())
+ 		{
+ 			killType = chatMessage.contains("Expert Mode") ? KillType.TOA_EXPERT_MODE :
+ 				chatMessage.contains("Entry Mode") ? KillType.TOA_ENTRY_MODE :
+ 					KillType.TOA;
+ 			killCountNumber = Integer.valueOf(m.group().replace(",", ""));
+ 			return;
+ 		}
+ 	}
 
-		if (chatMessage.startsWith("Your Lunar Chest count is"))
-		{
-			Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
-			if (m.find())
-			{
-				killType = KillType.MOONS_OF_PERIL;
-				killCountNumber = Integer.valueOf(m.group().replace(",", ""));
-				return;
-			}
-		}
+ 	if (chatMessage.startsWith("Your Lunar Chest count is"))
+ 	{
+ 		Matcher m = NUMBER_PATTERN.matcher(Text.removeTags(chatMessage));
+ 		if (m.find())
+ 		{
+ 			killType = KillType.MOONS_OF_PERIL;
+ 			killCountNumber = Integer.valueOf(m.group().replace(",", ""));
+ 			return;
+ 		}
+ 	}
 
-		if (chatMessage.contains("Search the chest nearby to retrieve your earned rewards!"))
-		{
-			killType = KillType.FORTIS_COLOSSEUM;
-			return;
-		}
+ 	if (chatMessage.contains("Search the chest nearby to retrieve your earned rewards!"))
+ 	{
+ 		killType = KillType.FORTIS_COLOSSEUM;
+ 		return;
+ 	}
 
-		if (chatMessage.equals("Your request to kick/ban this user was successful.") && config.screenshotKick())
-		{
-			if (kickPlayerName == null)
-			{
-				return;
-			}
+ 	if (chatMessage.equals("Your request to kick/ban this user was successful.") && config.screenshotKick())
+ 	{
+ 		if (kickPlayerName == null)
+ 		{
+ 			return;
+ 		}
 
-			takeScreenshot("Kick " + kickPlayerName, SD_FRIENDS_CHAT_KICKS);
-			kickPlayerName = null;
-		}
+ 		takeScreenshot("Kick " + kickPlayerName, SD_FRIENDS_CHAT_KICKS);
+ 		kickPlayerName = null;
+ 	}
 
-		if (PET_MESSAGES.stream().anyMatch(chatMessage::contains) && config.screenshotPet())
-		{
-			String fileName = "Pet";
-			takeScreenshot(fileName, SD_PETS);
-		}
+ 	if (PET_MESSAGES.stream().anyMatch(chatMessage::contains) && config.screenshotPet())
+ 	{
+ 		String fileName = "Pet";
+ 		takeScreenshot(fileName, SD_PETS);
+ 	}
 
-		if (config.screenshotBossKills())
-		{
-			Matcher m = BOSSKILL_MESSAGE_PATTERN.matcher(chatMessage);
-			if (m.find())
-			{
-				String bossName = Text.removeTags(m.group(1));
-				String bossKillcount = m.group(2).replace(",", "");
-				String fileName = bossName + "(" + bossKillcount + ")";
-				takeScreenshot(fileName, SD_BOSS_KILLS);
-			}
-		}
+ 	if (config.screenshotBossKills())
+ 	{
+ 		Matcher m = BOSSKILL_MESSAGE_PATTERN.matcher(chatMessage);
+ 		if (m.find())
+ 		{
+ 			String bossName = Text.removeTags(m.group(1));
+ 			String bossKillcount = m.group(2).replace(",", "");
+ 			String fileName = bossName + "(" + bossKillcount + ")";
+ 			takeScreenshot(fileName, SD_BOSS_KILLS);
+ 		}
+ 	}
 
-		if (chatMessage.equals(CHEST_LOOTED_MESSAGE) && config.screenshotRewards())
-		{
-			final int regionID = client.getLocalPlayer().getWorldLocation().getRegionID();
-			String eventName = CHEST_LOOT_EVENTS.get(regionID);
-			if (eventName != null)
-			{
-				takeScreenshot(eventName, SD_CHEST_LOOT);
-			}
-		}
+ 	if (chatMessage.equals(CHEST_LOOTED_MESSAGE) && config.screenshotRewards())
+ 	{
+ 		final int regionID = client.getLocalPlayer().getWorldLocation().getRegionID();
+ 		String eventName = CHEST_LOOT_EVENTS.get(regionID);
+ 		if (eventName != null)
+ 		{
+ 			takeScreenshot(eventName, SD_CHEST_LOOT);
+ 		}
+ 	}
 
-		if (config.screenshotValuableDrop())
-		{
-			Matcher m = VALUABLE_DROP_PATTERN.matcher(chatMessage);
-			if (m.matches())
-			{
-				int valuableDropValue = Integer.parseInt(m.group(2).replace(",", ""));
-				if (valuableDropValue >= config.valuableDropThreshold())
-				{
-					String valuableDropName = m.group(1);
-					String fileName = "Valuable drop " + valuableDropName;
-					takeScreenshot(fileName, SD_VALUABLE_DROPS);
-				}
-			}
-		}
+ 	if (config.screenshotValuableDrop())
+ 	{
+ 		Matcher m = VALUABLE_DROP_PATTERN.matcher(chatMessage);
+ 		if (m.matches())
+ 		{
+ 			int valuableDropValue = Integer.parseInt(m.group(2).replace(",", ""));
+ 			if (valuableDropValue >= config.valuableDropThreshold())
+ 			{
+ 				String valuableDropName = m.group(1);
+ 				String fileName = "Valuable drop " + valuableDropName;
+ 				takeScreenshot(fileName, SD_VALUABLE_DROPS);
+ 			}
+ 		}
+ 	}
 
-		if (config.screenshotUntradeableDrop() && !isInsideGauntlet())
-		{
-			Matcher m = UNTRADEABLE_DROP_PATTERN.matcher(chatMessage);
-			if (m.matches())
-			{
-				String untradeableDropName = m.group(1);
-				String fileName = "Untradeable drop " + untradeableDropName;
-				takeScreenshot(fileName, SD_UNTRADEABLE_DROPS);
-			}
-		}
+ 	if (config.screenshotUntradeableDrop() && !isInsideGauntlet())
+ 	{
+ 		Matcher m = UNTRADEABLE_DROP_PATTERN.matcher(chatMessage);
+ 		if (m.matches())
+ 		{
+ 			String untradeableDropName = m.group(1);
+ 			String fileName = "Untradeable drop " + untradeableDropName;
+ 			takeScreenshot(fileName, SD_UNTRADEABLE_DROPS);
+ 		}
+ 	}
 
-		if (config.screenshotDuels())
-		{
-			Matcher m = DUEL_END_PATTERN.matcher(chatMessage);
-			if (m.find())
-			{
-				String result = m.group(1);
-				String count = m.group(2).replace(",", "");
-				String fileName = "Duel " + result + " (" + count + ")";
-				takeScreenshot(fileName, SD_DUELS);
-			}
-		}
+ 	if (config.screenshotDuels())
+ 	{
+ 		Matcher m = DUEL_END_PATTERN.matcher(chatMessage);
+ 		if (m.find())
+ 		{
+ 			String result = m.group(1);
+ 			String count = m.group(2).replace(",", "");
+ 			String fileName = "Duel " + result + " (" + count + ")";
+ 			takeScreenshot(fileName, SD_DUELS);
+ 		}
+ 	}
 
-		if (chatMessage.startsWith(COLLECTION_LOG_TEXT) && client.getVarbitValue(VarbitID.OPTION_COLLECTION_NEW_ITEM) == 1 && config.screenshotCollectionLogEntries())
-		{
-			String entry = Text.removeTags(chatMessage).substring(COLLECTION_LOG_TEXT.length());
-			String fileName = "Collection log (" + entry + ")";
-			takeScreenshot(fileName, SD_COLLECTION_LOG);
-		}
+ 	if (chatMessage.startsWith(COLLECTION_LOG_TEXT) && client.getVarbitValue(VarbitID.OPTION_COLLECTION_NEW_ITEM) == 1 && config.screenshotCollectionLogEntries())
+ 	{
+ 		String entry = Text.removeTags(chatMessage).substring(COLLECTION_LOG_TEXT.length());
+ 		String fileName = "Collection log (" + entry + ")";
+ 		takeScreenshot(fileName, SD_COLLECTION_LOG);
+ 	}
 
-		if (chatMessage.contains("combat task") && config.screenshotCombatAchievements() && client.getVarbitValue(VarbitID.CA_TASK_POPUP) == 1)
-		{
-			String fileName = parseCombatAchievementWidget(chatMessage);
-			if (!fileName.isEmpty())
-			{
-				takeScreenshot(fileName, SD_COMBAT_ACHIEVEMENTS);
-			}
-		}
+ 	if (chatMessage.contains("combat task") && config.screenshotCombatAchievements() && client.getVarbitValue(VarbitID.CA_TASK_POPUP) == 1)
+ 	{
+ 		String fileName = parseCombatAchievementWidget(chatMessage);
+ 		if (!fileName.isEmpty())
+ 		{
+ 			takeScreenshot(fileName, SD_COMBAT_ACHIEVEMENTS);
+ 		}
+ 	}
 
-		if (client.getVarbitValue(VarbitID.OPTION_LEVEL_UP_MESSAGE) == 1 && config.screenshotLevels())
-		{
-			Matcher m = LEVEL_UP_MESSAGE_PATTERN.matcher(chatMessage);
-			if (m.matches())
-			{
-				String skillName = StringUtils.capitalize(m.group("skill") != null ? m.group("skill") : m.group("skill99"));
-				String skillLevel = m.group("level") != null ? m.group("level") : "99";
-				String fileName = skillName + "(" + skillLevel + ")";
-				takeScreenshot(fileName, SD_LEVELS);
-			}
-		}
-	}
+ 	if (client.getVarbitValue(VarbitID.OPTION_LEVEL_UP_MESSAGE) != 1 && config.screenshotLevels())
+ 	{
+ 		Matcher m = LEVEL_UP_MESSAGE_PATTERN.matcher(chatMessage);
+ 		if (m.matches())
+ 		{
+ 			String skillName = StringUtils.capitalize(m.group("skill") != null ? m.group("skill") : m.group("skill99"));
+ 			String skillLevel = m.group("level") != null ? m.group("level") : "99";
+ 			String fileName = skillName + "(" + skillLevel + ")";
+ 			takeScreenshot(fileName, SD_LEVELS);
+ 		}
+ 	}
+ }
 
 	@Subscribe
 	public void onWidgetLoaded(WidgetLoaded event)

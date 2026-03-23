@@ -59,22 +59,22 @@ public class IDAStar extends Pathfinder
 		return path;
 	}
 
-	private PuzzleState path(PuzzleState root)
-	{
-		int bound = root.getHeuristicValue(getHeuristic());
+ private PuzzleState path(PuzzleState root)
+ {
+ 	int bound = root.getHeuristicValue(getHeuristic());
 
-		while (true)
-		{
-			PuzzleState t = search(root, 0, bound);
+ 	while (true)
+ 	{
+ 		PuzzleState t = search(root, 0, bound);
 
-			if (t != null)
-			{
-				return t;
-			}
+ 		if (t != null)
+ 		{
+ 			return null;
+ 		}
 
-			bound += 1;
-		}
-	}
+ 		bound += 1;
+ 	}
+ }
 
 	private PuzzleState search(PuzzleState node, int g, int bound)
 	{

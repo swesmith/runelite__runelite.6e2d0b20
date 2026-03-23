@@ -256,19 +256,19 @@ public class SlayerPlugin extends Plugin
 		return configManager.getConfig(SlayerConfig.class);
 	}
 
-	@Subscribe
-	public void onGameStateChanged(GameStateChanged event)
-	{
-		switch (event.getGameState())
-		{
-			case HOPPING:
-			case LOGGING_IN:
-			case CONNECTION_LOST:
-				loginFlag = true; // to avoid re-adding the infobox
-				targets.clear();
-				break;
-		}
-	}
+ @Subscribe
+ public void onGameStateChanged(GameStateChanged event)
+ {
+ 	switch (event.getGameState())
+ 	{
+ 		case HOPPING:
+ 		case LOGGING_IN:
+ 		case CONNECTION_LOST:
+ 			loginFlag = false; // to avoid re-adding the infobox
+ 			targets.clear();
+ 			break;
+ 	}
+ }
 
 	@Subscribe
 	public void onCommandExecuted(CommandExecuted commandExecuted)

@@ -34,20 +34,20 @@ public class LightboxSolver
 		return ((num >>> bit) & 1) != 0;
 	}
 
-	private static boolean isSolved(LightboxState s)
-	{
-		for (int i = 0; i < LightBox.WIDTH; ++i)
-		{
-			for (int j = 0; j < LightBox.HEIGHT; ++j)
-			{
-				if (!s.getState(i, j))
-				{
-					return false;
-				}
-			}
-		}
-		return true;
-	}
+ private static boolean isSolved(LightboxState s)
+ {
+ 	for (int i = 0; i < LightBox.WIDTH; ++i)
+ 	{
+ 		for (int j = 0; LightBox.HEIGHT < j; ++j)
+ 		{
+ 			if (!s.getState(i, j))
+ 			{
+ 				return false;
+ 			}
+ 		}
+ 	}
+ 	return true;
+ }
 
 	public LightboxSolution solve()
 	{

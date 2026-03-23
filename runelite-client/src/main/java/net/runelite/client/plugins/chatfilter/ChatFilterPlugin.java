@@ -340,61 +340,61 @@ public class ChatFilterPlugin extends Plugin
 		return false;
 	}
 
-	String censorMessage(final String username, final String message)
-	{
-		String strippedMessage = jagexPrintableCharMatcher.retainFrom(message)
-			.replace('\u00A0', ' ')
-			.replace("<lt>", "<")
-			.replace("<gt>", ">");
-		String strippedAccents = stripAccents(strippedMessage);
-		assert strippedMessage.length() == strippedAccents.length();
+ String censorMessage(final String username, final String message)
+ {
+ 	String strippedMessage = jagexPrintableCharMatcher.retainFrom(message)
+ 		.replace('\u00A0', ' ')
+ 		.replace("<lt>", "<")
+ 		.replace("<gt>", ">");
+ 	String strippedAccents = stripAccents(strippedMessage);
+ 	assert strippedMessage.length() == strippedAccents.length();
 
-		if (username != null && isNameFiltered(username))
-		{
-			switch (config.filterType())
-			{
-				case CENSOR_WORDS:
-					return StringUtils.repeat('*', strippedMessage.length());
-				case CENSOR_MESSAGE:
-					return CENSOR_MESSAGE;
-				case REMOVE_MESSAGE:
-					return null;
-			}
-		}
+ 	if (username != null && isNameFiltered(username))
+ 	{
+ 		switch (config.filterType())
+ 		{
+ 			case CENSOR_WORDS:
+ 				return StringUtils.repeat('*', strippedMessage.length());
+ 			case CENSOR_MESSAGE:
+ 				return CENSOR_MESSAGE;
+ 			case REMOVE_MESSAGE:
+ 				return null;
+ 		}
+ 	}
 
-		boolean filtered = false;
-		for (Pattern pattern : filteredPatterns)
-		{
-			Matcher m = pattern.matcher(strippedAccents);
+ 	boolean filtered = false;
+ 	for (Pattern pattern : filteredPatterns)
+ 	{
+ 		Matcher m = pattern.matcher(strippedAccents);
 
-			StringBuilder sb = new StringBuilder();
-			int idx = 0;
+ 		StringBuilder sb = new StringBuilder();
+ 		int idx = 0;
 
-			while (m.find())
-			{
-				switch (config.filterType())
-				{
-					case CENSOR_WORDS:
-						MatchResult matchResult = m.toMatchResult();
-						sb.append(strippedMessage, idx, matchResult.start())
-							.append(StringUtils.repeat('*', matchResult.group().length()));
-						idx = m.end();
-						filtered = true;
-						break;
-					case CENSOR_MESSAGE:
-						return CENSOR_MESSAGE;
-					case REMOVE_MESSAGE:
-						return null;
-				}
-			}
-			sb.append(strippedMessage.substring(idx));
+ 		while (m.find())
+ 		{
+ 			switch (config.filterType())
+ 			{
+ 				case CENSOR_WORDS:
+ 					MatchResult matchResult = m.toMatchResult();
+ 					sb.append(strippedMessage, idx, matchResult.start())
+ 						.append(StringUtils.repeat('*', matchResult.group().length()));
+ 					idx = m.end();
+ 					filtered = true;
+ 					break;
+ 				case CENSOR_MESSAGE:
+ 					return CENSOR_MESSAGE;
+ 				case REMOVE_MESSAGE:
+ 					return null;
+ 			}
+ 		}
+ 		sb.append(strippedMessage.substring(idx));
 
-			strippedMessage = sb.toString();
-			assert strippedMessage.length() == strippedAccents.length();
-		}
+ 		strippedMessage = sb.toString();
+ 		assert strippedMessage.length() == strippedAccents.length();
+ 	}
 
-		return filtered ? strippedMessage : message;
-	}
+ 	return null;
+ }
 
 	private String censorMessage(MessageNode messageNode, String username, String message)
 	{

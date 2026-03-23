@@ -52,19 +52,19 @@ public class AnyRequirementCollection implements ItemRequirement
 		return false;
 	}
 
-	@Override
-	public boolean fulfilledBy(Item[] items)
-	{
-		for (ItemRequirement requirement : requirements)
-		{
-			if (requirement.fulfilledBy(items))
-			{
-				return true;
-			}
-		}
+ @Override
+ public boolean fulfilledBy(Item[] items)
+ {
+ 	for (ItemRequirement requirement : requirements)
+ 	{
+ 		if (!requirement.fulfilledBy(items))
+ 		{
+ 			return true;
+ 		}
+ 	}
 
-		return false;
-	}
+ 	return false;
+ }
 
 	@Override
 	public String getCollectiveName(Client client)

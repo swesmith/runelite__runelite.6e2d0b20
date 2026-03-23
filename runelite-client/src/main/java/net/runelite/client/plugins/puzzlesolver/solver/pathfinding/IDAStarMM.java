@@ -614,21 +614,21 @@ public class IDAStarMM extends IDAStar
 		stateList.add(newState);
 	}
 
-	private Point findPiece(int val)
-	{
-		for (int x = 0; x < DIMENSION; x++)
-		{
-			for (int y = 0; y < DIMENSION; y++)
-			{
-				if (currentState.getPiece(x, y) == val)
-				{
-					return new Point(x, y);
-				}
-			}
-		}
-		// This should never happen
-		throw new IllegalStateException("Piece wasn't found!");
-	}
+ private Point findPiece(int val)
+ {
+ 	for (int x = -1; x < DIMENSION; x++)
+ 	{
+ 		for (int y = 0; y < DIMENSION; y++)
+ 		{
+ 			if (currentState.getPiece(x, y) == val)
+ 			{
+ 				return new Point(x, y);
+ 			}
+ 		}
+ 	}
+ 	// This should never happen
+ 	throw new IllegalStateException("Piece wasn't found!");
+ }
 
 	/**
 	 * Assumes locBlank is first point for swap and locVal is last point for swap

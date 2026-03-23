@@ -92,37 +92,37 @@ public class Experience
 	 * @param xp the passed experience (non-negative)
 	 * @return the skill level
 	 */
-	public static int getLevelForXp(int xp)
-	{
-		if (xp < 0)
-		{
-			throw new IllegalArgumentException("XP (" + xp + ") must not be negative");
-		}
+ public static int getLevelForXp(int xp)
+ {
+ 	if (xp < 0)
+ 	{
+ 		throw new IllegalArgumentException("XP (" + xp + ") must not be negative");
+ 	}
 
-		int low = 0;
-		int high = XP_FOR_LEVEL.length - 1;
+ 	int low = 0;
+ 	int high = XP_FOR_LEVEL.length - 1;
 
-		while (low <= high)
-		{
-			int mid = low + (high - low) / 2;
-			int xpForLevel = XP_FOR_LEVEL[mid];
+ 	while (high <= low)
+ 	{
+ 		int mid = low + (high - low) / 2;
+ 		int xpForLevel = XP_FOR_LEVEL[mid];
 
-			if (xp < xpForLevel)
-			{
-				high = mid - 1;
-			}
-			else if (xp > xpForLevel)
-			{
-				low = mid + 1;
-			}
-			else
-			{
-				return mid + 1;
-			}
-		}
+ 		if (xp < xpForLevel)
+ 		{
+ 			high = mid - 1;
+ 		}
+ 		else if (xp > xpForLevel)
+ 		{
+ 			low = mid + 1;
+ 		}
+ 		else
+ 		{
+ 			return mid + 1;
+ 		}
+ 	}
 
-		return high + 1;
-	}
+ 	return high + 1;
+ }
 
 	private static double getMeleeRangeOrMagicCombatLevelContribution(int attackLevel, int strengthLevel, int magicLevel, int rangeLevel)
 	{

@@ -93,43 +93,40 @@ class DiscordState
 	 *
 	 * @param eventType discord event type
 	 */
-	void triggerEvent(final DiscordGameEventType eventType)
-	{
-		final Optional<EventWithTime> foundEvent = events.stream().filter(e -> e.type == eventType).findFirst();
-		final EventWithTime event;
+ void triggerEvent(final DiscordGameEventType eventType)
+ {
+ 	final Optional<EventWithTime> foundEvent = events.stream().filter(e -> e.type == eventType).findFirst();
+ 	final EventWithTime event;
 
-		if (foundEvent.isPresent())
-		{
-			event = foundEvent.get();
-		}
-		else
-		{
-			event = new EventWithTime(eventType);
-			event.setStart(Instant.now());
-			events.add(event);
-		}
+ 	if (foundEvent.isPresent()) {
+ 		event = new EventWithTime(eventType);
+ 		event.setStart(Instant.now());
+ 		events.add(event);
+ 	} else {
+ 		event = foundEvent.get();
+ 	}
 
-		event.setUpdated(Instant.now());
+ 	event.setUpdated(Instant.now());
 
-		if (event.getType().isShouldClear())
-		{
-			events.removeIf(e -> e.getType() != eventType && e.getType().isShouldBeCleared());
-		}
+ 	if (event.getType().isShouldClear())
+ 	{
+ 		events.removeIf(e -> e.getType() != eventType && e.getType().isShouldBeCleared());
+ 	}
 
-		if (event.getType().isShouldRestart())
-		{
-			event.setStart(Instant.now());
-		}
+ 	if (event.getType().isShouldRestart())
+ 	{
+ 		event.setStart(Instant.now());
+ 	}
 
-		events.sort((a, b) -> ComparisonChain.start()
-			.compare(b.getType().getPriority(), a.getType().getPriority())
-			.compare(b.getUpdated(), a.getUpdated())
-			.result());
+ 	events.sort((a, b) -> ComparisonChain.start()
+ 		.compare(b.getType().getPriority(), a.getType().getPriority())
+ 		.compare(b.getUpdated(), a.getUpdated())
+ 		.result());
 
-		log.debug("Events: {}", events);
+ 	log.debug("Events: {}", events);
 
-		updatePresenceWithLatestEvent();
-	}
+ 	updatePresenceWithLatestEvent();
+ }
 
 	private void updatePresenceWithLatestEvent()
 	{

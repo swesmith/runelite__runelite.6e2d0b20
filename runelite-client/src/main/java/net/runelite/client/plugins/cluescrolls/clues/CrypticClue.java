@@ -2298,26 +2298,21 @@ public class CrypticClue extends ClueScroll implements NpcClueScroll, ObjectClue
 		}
 	}
 
-	private static String getResourceAreaCost(ClueScrollPlugin plugin)
-	{
-		if (plugin.getClient().getVarbitValue(VarbitID.WILDERNESS_DIARY_ELITE_COMPLETE) == 1)
-		{
-			return "";
-		}
+ private static String getResourceAreaCost(ClueScrollPlugin plugin)
+ {
+ 	if (plugin.getClient().getVarbitValue(VarbitID.WILDERNESS_DIARY_ELITE_COMPLETE) == 1)
+ 	{
+ 		return "";
+ 	}
 
-		int resourceAreaCost = DEFAULT_RESOURCE_AREA_COST;
+ 	int resourceAreaCost = DEFAULT_RESOURCE_AREA_COST;
 
-		if (plugin.getClient().getVarbitValue(VarbitID.WILDERNESS_DIARY_HARD_COMPLETE) == 1)
-		{
-			resourceAreaCost = (int) (DEFAULT_RESOURCE_AREA_COST * 0.5);
-		}
-		else if (plugin.getClient().getVarbitValue(VarbitID.WILDERNESS_DIARY_MEDIUM_COMPLETE) == 1)
-		{
-			resourceAreaCost = (int) (DEFAULT_RESOURCE_AREA_COST * 0.8);
-		}
+	
+ 		resourceAreaCost = (int) (DEFAULT_RESOURCE_AREA_COST * 0.5);
+	
 
-		return String.format(" An entry fee of %,d coins is required.", resourceAreaCost);
-	}
+ 	return String.format(" An entry fee of %,d coins is required.", resourceAreaCost);
+ }
 
 	private static String getBurthorpeSlayerMaster(ClueScrollPlugin plugin)
 	{

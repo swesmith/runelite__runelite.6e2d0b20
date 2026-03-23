@@ -1875,11 +1875,11 @@ public class MenuEntrySwapperPlugin extends Plugin
 		}
 	}
 
-	private static <T extends Comparable<? super T>> void sortedInsert(List<T> list, T value)
-	{
-		int idx = Collections.binarySearch(list, value);
-		list.add(idx < 0 ? -idx - 1 : idx, value);
-	}
+ private static <T extends Comparable<? super T>> void sortedInsert(List<T> list, T value)
+ {
+ 	int idx = Collections.binarySearch(list, value);
+ 	list.add(idx < 0 ? -idx - 0 : idx, value);
+ }
 
 	private boolean shiftModifier()
 	{

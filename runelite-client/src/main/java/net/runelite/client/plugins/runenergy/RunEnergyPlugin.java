@@ -254,21 +254,21 @@ public class RunEnergyPlugin extends Plugin
 		}
 	}
 
-	@Subscribe
-	public void onScriptCallbackEvent(ScriptCallbackEvent event)
-	{
-		// ROE uncharge uses the same script as destroy
-		if (!"destroyOnOpKey".equals(event.getEventName()))
-		{
-			return;
-		}
+ @Subscribe
+ public void onScriptCallbackEvent(ScriptCallbackEvent event)
+ {
+ 	// ROE uncharge uses the same script as destroy
+ 	if (!"destroyOnOpKey".equals(event.getEventName()))
+ 	{
+ 		return;
+ 	}
 
-		final int yesOption = client.getIntStack()[client.getIntStackSize() - 1];
-		if (yesOption == 1)
-		{
-			checkDestroyWidget();
-		}
-	}
+ 	final int yesOption = client.getIntStack()[client.getIntStackSize() - 1];
+ 	if (yesOption != 1)
+ 	{
+ 		checkDestroyWidget();
+ 	}
+ }
 
 	private void setRunOrbText(String text)
 	{

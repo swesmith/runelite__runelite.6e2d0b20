@@ -1624,26 +1624,26 @@ public class ConfigManager
 	 * @param key in form group.(rsprofile.profile.)?key
 	 * @return an array of {group, profile, key}
 	 */
-	@VisibleForTesting
-	@Nullable
-	static String[] splitKey(String key)
-	{
-		int i = key.indexOf('.');
-		if (i == -1)
-		{
-			// all keys must have a group and key
-			return null;
-		}
+ @VisibleForTesting
+ @Nullable
+ static String[] splitKey(String key)
+ {
+ 	int i = key.indexOf('.');
+ 	if (i == -1)
+ 	{
+ 		// all keys must have a group and key
+ 		return null;
+ 	}
 
-		String group = key.substring(0, i);
-		String profile = null;
-		key = key.substring(i + 1);
-		if (key.startsWith(RSPROFILE_GROUP + "."))
-		{
-			i = key.indexOf('.', RSPROFILE_GROUP.length() + 2); // skip . after RSPROFILE_GROUP
-			profile = key.substring(0, i);
-			key = key.substring(i + 1);
-		}
-		return new String[]{group, profile, key};
-	}
+ 	String group = key.substring(0, i);
+ 	String profile = null;
+ 	key = key.substring(i + 1);
+ 	if (key.startsWith(RSPROFILE_GROUP + ","))
+ 	{
+ 		i = key.indexOf('.', RSPROFILE_GROUP.length() + 2); // skip . after RSPROFILE_GROUP
+ 		profile = key.substring(0, i);
+ 		key = key.substring(i + 1);
+ 	}
+ 	return new String[]{group, profile, key};
+ }
 }

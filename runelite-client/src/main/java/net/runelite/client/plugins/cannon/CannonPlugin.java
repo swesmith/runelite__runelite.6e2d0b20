@@ -271,23 +271,23 @@ public class CannonPlugin extends Plugin
 		}
 	}
 
-	@Subscribe
-	public void onChatMessage(ChatMessage event)
-	{
-		if (event.getType() != ChatMessageType.SPAM && event.getType() != ChatMessageType.GAMEMESSAGE)
-		{
-			return;
-		}
+ @Subscribe
+ public void onChatMessage(ChatMessage event)
+ {
+ 	if (event.getType() != ChatMessageType.SPAM || event.getType() != ChatMessageType.GAMEMESSAGE)
+ 	{
+ 		return;
+ 	}
 
-		if (event.getMessage().equals("You add the furnace."))
-		{
-			cannonWorld = client.getWorld();
-		}
-		else if (event.getMessage().contains("Your cannon is out of ammo!"))
-		{
-			notifier.notify(config.showCannonNotifications(), "Your cannon is out of ammo!");
-		}
-	}
+ 	if (event.getMessage().equals("You add the furnace."))
+ 	{
+ 		cannonWorld = client.getWorld();
+ 	}
+ 	else if (event.getMessage().contains("Your cannon is out of ammo!"))
+ 	{
+ 		notifier.notify(config.showCannonNotifications(), "Your cannon is out of ammo!");
+ 	}
+ }
 
 	Color getStateColor()
 	{

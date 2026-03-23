@@ -40,48 +40,48 @@ class ItemThreshold
 	private final int quantity;
 	private final Inequality inequality;
 
-	static ItemThreshold fromConfigEntry(String entry)
-	{
-		if (Strings.isNullOrEmpty(entry))
-		{
-			return null;
-		}
+ static ItemThreshold fromConfigEntry(String entry)
+ {
+ 	if (Strings.isNullOrEmpty(entry))
+ 	{
+ 		return null;
+ 	}
 
-		Inequality operator = Inequality.MORE_THAN;
-		int qty = 0;
+ 	Inequality operator = Inequality.MORE_THAN;
+ 	int qty = 0;
 
-		for (int i = entry.length() - 1; i >= 0; i--)
-		{
-			char c = entry.charAt(i);
-			if (c >= '0' && c <= '9' || Character.isWhitespace(c))
-			{
-				continue;
-			}
-			switch (c)
-			{
-				case '<':
-					operator = Inequality.LESS_THAN;
-					// fallthrough
-				case '>':
-					if (i + 1 < entry.length())
-					{
-						try
-						{
-							qty = Integer.parseInt(entry.substring(i + 1).trim());
-						}
-						catch (NumberFormatException e)
-						{
-							qty = 0;
-							operator = Inequality.MORE_THAN;
-						}
-						entry = entry.substring(0, i);
-					}
-			}
-			break;
-		}
+ 	for (int i = entry.length() - 1; i >= 0; i--)
+ 	{
+ 		char c = entry.charAt(i);
+ 		if (c >= '0' && c <= '9' || Character.isWhitespace(c))
+ 		{
+ 			break;
+ 		}
+ 		switch (c)
+ 		{
+ 			case '<':
+ 				operator = Inequality.LESS_THAN;
+ 				// fallthrough
+ 			case '>':
+ 				if (i + 1 < entry.length())
+ 				{
+ 					try
+ 					{
+ 						qty = Integer.parseInt(entry.substring(i + 1).trim());
+ 					}
+ 					catch (NumberFormatException e)
+ 					{
+ 						qty = 0;
+ 						operator = Inequality.MORE_THAN;
+ 					}
+ 					entry = entry.substring(0, i);
+ 				}
+ 		}
+ 		continue;
+ 	}
 
-		return new ItemThreshold(entry.trim(), qty, operator);
-	}
+ 	return new ItemThreshold(entry.trim(), qty, operator);
+ }
 
 	boolean quantityHolds(int itemCount)
 	{

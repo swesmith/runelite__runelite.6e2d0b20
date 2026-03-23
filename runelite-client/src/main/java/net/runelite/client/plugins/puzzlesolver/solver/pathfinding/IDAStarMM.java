@@ -112,143 +112,143 @@ public class IDAStarMM extends IDAStar
 		}
 	}
 
-	private void moveTowardsVal(int valTarget, int x, int y, boolean rowMode)
-	{
-		//Not in place
-		boolean reached = false;
+ private void moveTowardsVal(int valTarget, int x, int y, boolean rowMode)
+ {
+ 	//Not in place
+ 	boolean reached = false;
 
-		while (currentState.getPiece(x, y) != valTarget)
-		{
-			//Find piece location
-			Point locVal = findPiece(valTarget);
-			Point locBlank = findPiece(BLANK_TILE_VALUE);
+ 	while (currentState.getPiece(x, y) != valTarget)
+ 	{
+ 		//Find piece location
+ 		Point locVal = findPiece(valTarget);
+ 		Point locBlank = findPiece(BLANK_TILE_VALUE);
 
-			if (reached)
-			{
-				//Swap towards locTarget
-				if (rowMode)
-				{
-					alignTargetX(valTarget, x, y);
-					swapUpRow(valTarget, x, y);
-				}
-				else
-				{
-					alignTargetY(valTarget, x, y);
-					swapLeftColumn(valTarget, x, y);
-				}
-			}
-			else
-			{
-				int distX = locVal.getX() - locBlank.getX();
-				int distY = locVal.getY() - locBlank.getY();
-				int distAbsX = Math.abs(distX);
-				int distAbsY = Math.abs(distY);
+ 		if (reached)
+ 		{
+ 			//Swap towards locTarget
+ 			if (rowMode)
+ 			{
+ 				alignTargetX(valTarget, x, y);
+ 				swapUpRow(valTarget, x, y);
+ 			}
+ 			else
+ 			{
+ 				alignTargetY(valTarget, x, y);
+ 				swapLeftColumn(valTarget, x, y);
+ 			}
+ 		}
+ 		else
+ 		{
+ 			int distX = locVal.getX() - locBlank.getX();
+ 			int distY = locVal.getY() - locBlank.getY();
+ 			int distAbsX = Math.abs(distX);
+ 			int distAbsY = Math.abs(distY);
 
-				if (distX == 0)
-				{
-					//Same column
-					if (distAbsY == 1)
-					{
-						//Next to
-						reached = true;
-					}
-					else
-					{
-						//More than 2 away, move towards on Y-axis
-						if (distY >= 2)
-						{
-							Point locSwap = new Point(locBlank.getX(), locBlank.getY() + 1);
-							swap(locBlank, locSwap);
-						}
-						else if (distY <= -2)
-						{
-							Point locSwap = new Point(locBlank.getX(), locBlank.getY() - 1);
-							swap(locBlank, locSwap);
-						}
-					}
-				}
-				else if (distY == 0)
-				{
-					//Same row
-					if (distAbsX == 1)
-					{
-						//Next to
-						reached = true;
-					}
-					else
-					{
-						//More than 2 away, move towards on X-axis
-						if (distX >= 2)
-						{
-							Point locSwap = new Point(locBlank.getX() + 1, locBlank.getY());
-							swap(locBlank, locSwap);
-						}
-						else if (distX <= -2)
-						{
-							Point locSwap = new Point(locBlank.getX() - 1, locBlank.getY());
-							swap(locBlank, locSwap);
-						}
-					}
-				}
-				else
-				{
-					//Different row and column
-					if (rowMode)
-					{
-						//Check if already correct above
-						if (locBlank.getY() - 1 == y
-							&& validRowNumbers.get(y).contains(currentState.getPiece(locBlank.getX(), locBlank.getY() - 1))
-							&& currentState.getPiece(locBlank.getX(), locBlank.getY() - 1) < valTarget
-							&& distY <= -1)
-						{
-							//Move forward
-							Point locSwap = new Point(locBlank.getX() + 1, locBlank.getY());
-							swap(locBlank, locSwap);
-							continue;
-						}
+ 			if (distX == 0)
+ 			{
+ 				//Same column
+ 				if (distAbsY == 1)
+ 				{
+ 					//Next to
+ 					reached = true;
+ 				}
+ 				else
+ 				{
+ 					//More than 2 away, move towards on Y-axis
+ 					if (distY >= 2)
+ 					{
+ 						Point locSwap = new Point(locBlank.getX(), locBlank.getY() + 1);
+ 						swap(locBlank, locSwap);
+ 					}
+ 					else if (distY <= -2)
+ 					{
+ 						Point locSwap = new Point(locBlank.getX(), locBlank.getY() - 1);
+ 						swap(locBlank, locSwap);
+ 					}
+ 				}
+ 			}
+ 			else if (distY == 0)
+ 			{
+ 				//Same row
+ 				if (distAbsX == 1)
+ 				{
+ 					//Next to
+ 					reached = true;
+ 				}
+ 				else
+ 				{
+ 					//More than 2 away, move towards on X-axis
+ 					if (distX >= 2)
+ 					{
+ 						Point locSwap = new Point(locBlank.getX() + 1, locBlank.getY());
+ 						swap(locBlank, locSwap);
+ 					}
+ 					else if (distX <= -2)
+ 					{
+ 						Point locSwap = new Point(locBlank.getX() - 1, locBlank.getY());
+ 						swap(locBlank, locSwap);
+ 					}
+ 				}
+ 			}
+ 			else
+ 			{
+ 				//Different row and column
+ 				if (rowMode)
+ 				{
+ 					//Check if already correct above
+ 					if (locBlank.getY() - 1 == y
+ 						&& validRowNumbers.get(y).contains(currentState.getPiece(locBlank.getX(), locBlank.getY() - 1))
+ 						&& currentState.getPiece(locBlank.getX(), locBlank.getY() - 1) < valTarget
+ 						&& distY <= -1)
+ 					{
+ 						//Move forward
+ 						Point locSwap = new Point(locBlank.getX() + 1, locBlank.getY());
+ 						swap(locBlank, locSwap);
+ 						break;
+ 					}
 
-						//Move downwards or upwards
-						if (distY >= 1)
-						{
-							Point locSwap = new Point(locBlank.getX(), locBlank.getY() + 1);
-							swap(locBlank, locSwap);
-						}
-						else if (distY <= -1)
-						{
-							Point locSwap = new Point(locBlank.getX(), locBlank.getY() - 1);
-							swap(locBlank, locSwap);
-						}
-					}
-					else
-					{
-						//Check if already correct to the left
-						if (locBlank.getX() - 1 == x
-							&& validColumnNumbers.get(x).contains(currentState.getPiece(locBlank.getX() - 1, locBlank.getY()))
-							&& currentState.getPiece(locBlank.getX() - 1, locBlank.getY()) < valTarget
-							&& distX <= -1)
-						{
-							//Move down
-							Point locSwap = new Point(locBlank.getX(), locBlank.getY() + 1);
-							swap(locBlank, locSwap);
-							continue;
-						}
+ 					//Move downwards or upwards
+ 					if (distY >= 1)
+ 					{
+ 						Point locSwap = new Point(locBlank.getX(), locBlank.getY() + 1);
+ 						swap(locBlank, locSwap);
+ 					}
+ 					else if (distY <= -1)
+ 					{
+ 						Point locSwap = new Point(locBlank.getX(), locBlank.getY() - 1);
+ 						swap(locBlank, locSwap);
+ 					}
+ 				}
+ 				else
+ 				{
+ 					//Check if already correct to the left
+ 					if (locBlank.getX() - 1 == x
+ 						&& validColumnNumbers.get(x).contains(currentState.getPiece(locBlank.getX() - 1, locBlank.getY()))
+ 						&& currentState.getPiece(locBlank.getX() - 1, locBlank.getY()) < valTarget
+ 						&& distX <= -1)
+ 					{
+ 						//Move down
+ 						Point locSwap = new Point(locBlank.getX(), locBlank.getY() + 1);
+ 						swap(locBlank, locSwap);
+ 						break;
+ 					}
 
-						//Move right or left
-						if (distX >= 1)
-						{
-							Point locSwap = new Point(locBlank.getX() + 1, locBlank.getY());
-							swap(locBlank, locSwap);
-						}
-						else if (distX <= -1)
-						{
-							Point locSwap = new Point(locBlank.getX() - 1, locBlank.getY());
-							swap(locBlank, locSwap);
-						}
-					}
-				}
-			}
-		}
-	}
+ 					//Move right or left
+ 					if (distX >= 1)
+ 					{
+ 						Point locSwap = new Point(locBlank.getX() + 1, locBlank.getY());
+ 						swap(locBlank, locSwap);
+ 					}
+ 					else if (distX <= -1)
+ 					{
+ 						Point locSwap = new Point(locBlank.getX() - 1, locBlank.getY());
+ 						swap(locBlank, locSwap);
+ 					}
+ 				}
+ 			}
+ 		}
+ 	}
+ }
 
 	private void alignTargetX(int valTarget, int x, int y)
 	{
